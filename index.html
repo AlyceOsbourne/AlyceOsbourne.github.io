@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-content {
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .about-content h2 {
+      background: #000080;
+      color: #fff;
+      padding: 4px 8px;
+      margin: -8px -8px 10px -8px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 8px;
+    }
+    .skill-item {
+      background: #c0c0c0;
+      border: 2px solid;
+      border-color: #808080 #fff #fff #808080;
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .contact-content {
+      padding: 10px;
+    }
+    .contact-content h2 {
+      background: #000080;
+      color: #fff;
+      padding: 4px 8px;
+      margin: -8px -8px 10px -8px;
+    }
+    .contact-link {
+      display: block;
+      padding: 8px;
+      margin: 4px 0;
+      background: #c0c0c0;
+      border: 2px solid;
+      border-color: #fff #808080 #808080 #fff;
+      text-decoration: none;
+      color: #000;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .contact-link:active {
+      border-color: #808080 #fff #fff #808080;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <desktop-icon label="About Me" window="about" icon="user"></desktop-icon>
+    <desktop-icon label="Skills" window="skills" icon="settings"></desktop-icon>
+    <desktop-icon label="Contact" window="contact" icon="mail"></desktop-icon>
+    <desktop-icon label="Music" window="music" icon="music"></desktop-icon>
+    <desktop-icon label="Rustyboi" window="rustyboi" icon="gameboy"></desktop-icon>
+  </div>
+
+  <os-window id="about" title="About Me" window-id="about" icon="user" style="top: 50px; left: 150px; width: 400px; height: 300px; display: none;">
+    <div class="about-content">
+      <h2>Welcome to My Portfolio!</h2>
+      <p>Hello! I'm a developer who loves creating unique experiences.</p>
+      <p>This portfolio is built to look like the classic Windows 98 operating system. Feel free to explore by clicking on the icons on the desktop!</p>
+      <p><strong>About Me:</strong></p>
+      <ul>
+        <li>Passionate about web development</li>
+        <li>Love retro aesthetics</li>
+        <li>Always learning new technologies</li>
+      </ul>
+    </div>
+  </os-window>
+
+  <os-window id="skills" title="My Skills" window-id="skills" icon="settings" style="top: 100px; left: 250px; width: 400px; height: 300px; display: none;">
+    <div class="skills-grid">
+      <div class="skill-item">HTML</div>
+      <div class="skill-item">CSS</div>
+      <div class="skill-item">JavaScript</div>
+      <div class="skill-item">Node.js</div>
+      <div class="skill-item">Python</div>
+      <div class="skill-item">Git</div>
+      <div class="skill-item">SQL</div>
+    </div>
+  </os-window>
+
+  <os-window id="contact" title="Contact" window-id="contact" icon="mail" style="top: 120px; left: 300px; width: 350px; height: 250px; display: none;">
+    <div class="contact-content">
+      <h2>Get In Touch</h2>
+      <a href="mailto:email@example.com" class="contact-link">Email Me</a>
+      <a href="https://github.com" target="_blank" class="contact-link">GitHub</a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://twitter.com" target="_blank" class="contact-link">Twitter</a>
+    </div>
+  </os-window>
+
+  <os-window id="music" title="Music" window-id="music" icon="music" style="top: 140px; left: 350px; width: 600px; height: 450px; display: none;">
+    <iframe src="https://alyceosbourne.github.io/music_website" data-src="https://alyceosbourne.github.io/music_website"></iframe>
+  </os-window>
+
+  <os-window id="rustyboi" title="Rustyboi" window-id="rustyboi" icon="gameboy" style="top: 160px; left: 400px; width: 600px; height: 450px; display: none;">
+    <iframe src="https://alyceosbourne.github.io/rustyboi/" data-src="https://alyceosbourne.github.io/rustyboi/"></iframe>
+  </os-window>
+
+  <div class="taskbar">
+    <div class="start-btn">
+      <svg class="icon-img-small" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <span>Start</span>
+    </div>
+    <div class="taskbar-items">
+    </div>
+    <div class="tray">
+      <span id="clock">12:00 PM</span>
+    </div>
+  </div>
+
+  <div class="start-menu">
+    <div class="start-menu-banner">
+      <h1>Windows 98</h1>
+    </div>
+    <div class="start-menu-items">
+      <div class="start-menu-item" data-window="about">
+        <svg class="icon-img" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+        </svg>
+        <div class="label"><span>About Me</span></div>
+      </div>
+      <div class="start-menu-item" data-window="skills">
+        <svg class="icon-img" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+        <div class="label"><span>Skills</span></div>
+      </div>
+      <div class="start-menu-item" data-window="contact">
+        <svg class="icon-img" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+          <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+        </svg>
+        <div class="label"><span>Contact</span></div>
+      </div>
+      <div class="start-menu-item" data-window="music">
+        <svg class="icon-img" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+          <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/>
+        </svg>
+        <div class="label"><span>Music</span></div>
+      </div>
+      <div class="start-menu-item" data-window="rustyboi">
+        <svg class="icon-img" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+          <rect x="5" y="4" width="14" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="12" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/><circle cx="12" cy="7" r="1"/>
+        </svg>
+        <div class="label"><span>Rustyboi</span></div>
+      </div>
+      <div class="start-menu-separator"></div>
+      <div class="start-menu-shutdown" onclick="shutdown()">
+        <svg class="icon-img" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+          <path d="M12 2v10M18.4 6.6a9 9 0 11-12.8 0"/>
+        </svg>
+        <span>Shut Down...</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
