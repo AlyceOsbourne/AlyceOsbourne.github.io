@@ -103,7 +103,7 @@ class DesktopIcon extends HTMLElement {
 
 class OsWindow extends HTMLElement {
   static get observedAttributes() {
-    return ['title', 'window-id', 'icon'];
+    return ['title', 'window-id', 'icon', 'scrollable'];
   }
 
   constructor() {
@@ -132,6 +132,10 @@ class OsWindow extends HTMLElement {
     return this.getAttribute('icon') || 'folder';
   }
 
+  get scrollable() {
+    return this.hasAttribute('scrollable');
+  }
+
   getIconSvg(type) {
     const icons = {
       user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>',
@@ -144,7 +148,20 @@ class OsWindow extends HTMLElement {
     return icons[type] || icons.folder;
   }
 
+  hasIframe() {
+    const slot = this.shadowRoot.querySelector('slot');
+    if (!slot) return false;
+    const assignedNodes = slot.assignedNodes ? slot.assignedNodes() : this.children;
+    for (const node of assignedNodes) {
+      if (node.tagName === 'IFRAME') return true;
+    }
+    return false;
+  }
+
   render() {
+    const hasIframe = this.hasIframe();
+    const shouldScroll = this.scrollable && !hasIframe;
+    
     this.shadowRoot.innerHTML = `
       <style>
         :host {
@@ -217,6 +234,7 @@ class OsWindow extends HTMLElement {
           background: #fff;
           overflow: hidden;
           display: flex;
+          ${shouldScroll ? 'overflow-y: auto;' : ''}
         }
         ::slotted(*) {
           flex: 1;

@@ -71,21 +71,27 @@
     <desktop-icon label="Rustyboi" window="rustyboi" icon="gameboy"></desktop-icon>
   </div>
 
-  <os-window id="about" title="About Me" window-id="about" icon="user" style="top: 50px; left: 150px; width: 400px; height: 300px; display: none;">
+  <os-window id="about" title="About Me" window-id="about" icon="user" style="top: 50px; left: 150px; width: 400px; height: 300px; display: none;" scrollable>
     <div class="about-content">
-      <h2>Welcome to My Portfolio!</h2>
-      <p>Hello! I'm a developer who loves creating unique experiences.</p>
-      <p>This portfolio is built to look like the classic Windows 98 operating system. Feel free to explore by clicking on the icons on the desktop!</p>
-      <p><strong>About Me:</strong></p>
+      <h2>Welcome to My Portfolio</h2>
+      <p>Hello! I'm <strong>MissCthuleanCoder</strong>. I am a self-taught programmer, tinkerer, and builder, drawn to the process of creation and the mystery of how things work. I spend my time exploring everything from computer games and programming languages to artificial intelligence and operating systems. For me, the joy is not only in making, but in understanding, in peeling back the layers of a system to see its hidden mechanisms and patterns.</p>
+    
+      <h3>About Me</h3>
+      <p>I have always been fascinated by the unknown and the complex. I enjoy building projects from scratch, experimenting, breaking things, and discovering how they tick. I rarely rely on other people’s solutions because I am compelled to understand the inner workings myself. This curiosity drives me forward, and it is reflected in everything I create. My work is an ongoing journey of exploration, learning, and careful construction, sometimes bordering on the strange, as if reaching into places that are slightly beyond the ordinary.</p>
+    
+      <h3>What I Do</h3>
       <ul>
-        <li>Passionate about web development</li>
-        <li>Love retro aesthetics</li>
-        <li>Always learning new technologies</li>
+        <li>Designing and developing software, from games to AI systems</li>
+        <li>Writing technical documentation and tutorials to share what I learn</li>
+        <li>Experimenting with technology, uncovering hidden behaviors, and pushing boundaries</li>
+        <li>Building solutions from the ground up, guided by curiosity and a desire to understand</li>
       </ul>
+    
+      <p>Above all, I am a builder who is never satisfied with the surface. I seek to explore the depths of systems, uncover their secrets, and use that understanding to create something new, functional, and occasionally a little unusual. In my work, there is always a hint of the mysterious, a whisper of complexity, and the quiet excitement of discovery.</p>
     </div>
   </os-window>
 
-  <os-window id="skills" title="My Skills" window-id="skills" icon="settings" style="top: 100px; left: 250px; width: 400px; height: 300px; display: none;">
+  <os-window id="skills" title="My Skills" window-id="skills" icon="settings" style="top: 100px; left: 250px; width: 400px; height: 300px; display: none;" scrollable>
     <div class="skills-grid">
       <div class="skill-item">HTML</div>
       <div class="skill-item">CSS</div>
@@ -97,7 +103,7 @@
     </div>
   </os-window>
 
-  <os-window id="contact" title="Contact" window-id="contact" icon="mail" style="top: 120px; left: 300px; width: 350px; height: 250px; display: none;">
+  <os-window id="contact" title="Contact" window-id="contact" icon="mail" style="top: 120px; left: 300px; width: 350px; height: 250px; display: none;" scrollable>
     <div class="contact-content">
       <h2>Get In Touch</h2>
       <a href="mailto:email@example.com" class="contact-link">Email Me</a>
@@ -166,7 +172,7 @@
       </div>
       <div class="start-menu-separator"></div>
       <div class="start-menu-shutdown" onclick="shutdown()">
-        <svg class="icon-img" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+        <svg class="icon-img" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
           <path d="M12 2v10M18.4 6.6a9 9 0 11-12.8 0"/>
         </svg>
         <span>Shut Down...</span>

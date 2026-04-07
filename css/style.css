@@ -178,6 +178,7 @@ body {
   padding: 2px;
   position: relative;
   z-index: 10000;
+  overflow: hidden;
 }
 
 .start-btn {
@@ -208,6 +209,7 @@ body {
   gap: 2px;
   margin-left: 4px;
   flex: 1;
+  overflow: hidden;
 }
 
 .taskbar-item {
@@ -218,10 +220,25 @@ body {
   background: #c0c0c0;
   border: 2px solid;
   border-color: #fff #808080 #808080 #fff;
-  min-width: 100px;
-  max-width: 160px;
+  min-width: 60px;
+  max-width: 120px;
   cursor: pointer;
   font-size: 11px;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+
+.taskbar-item .icon-img-small {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.taskbar-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
 }
 
 .taskbar-item.active {
@@ -258,9 +275,8 @@ body {
   background: #c0c0c0;
   border: 2px solid;
   border-color: #fff #808080 #808080 #fff;
-  width: 200px;
+  width: 160px;
   display: none;
-  z-index: 10001;
 }
 
 .start-menu.open {
@@ -270,13 +286,13 @@ body {
 .start-menu-banner {
   display: flex;
   align-items: flex-end;
-  padding: 10px;
+  padding: 6px 10px;
   background: linear-gradient(90deg, #000080, #1084d0);
   color: #fff;
 }
 
 .start-menu-banner h1 {
-  font-size: 22px;
+  font-size: 16px;
   font-weight: bold;
   font-family: "Tahoma", sans-serif;
 }
@@ -288,8 +304,8 @@ body {
 .start-menu-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
+  gap: 8px;
+  padding: 4px 8px;
   cursor: pointer;
   font-size: 11px;
 }
@@ -300,9 +316,14 @@ body {
 }
 
 .start-menu-item img {
-  width: 32px;
-  height: 32px;
+  width: 20px;
+  height: 20px;
   image-rendering: pixelated;
+}
+
+.start-menu-item svg {
+  width: 20px;
+  height: 20px;
 }
 
 .start-menu-item .label {
@@ -324,8 +345,8 @@ body {
 .start-menu-shutdown {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
+  gap: 8px;
+  padding: 4px 8px;
   cursor: pointer;
   font-size: 11px;
 }
@@ -336,7 +357,7 @@ body {
 }
 
 .start-menu-shutdown img {
-  width: 32px;
-  height: 32px;
+  width: 20px;
+  height: 20px;
   image-rendering: pixelated;
 }

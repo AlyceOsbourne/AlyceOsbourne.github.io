@@ -11,11 +11,11 @@ let resizingStartHeight = 0;
 let minimizedWindows = new Set();
 
 const iconSvgs = {
-  'about': '<svg class="icon-img-small" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>',
-  'skills': '<svg class="icon-img-small" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>',
-  'contact': '<svg class="icon-img-small" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
-  'music': '<svg class="icon-img-small" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/></svg>',
-  'rustyboi': '<svg class="icon-img-small" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><rect x="5" y="4" width="14" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="12" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/><circle cx="12" cy="7" r="1"/></svg>'
+  'about': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  'skills': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>',
+  'contact': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  'music': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/></svg>',
+  'rustyboi': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><rect x="5" y="4" width="14" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="12" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/><circle cx="12" cy="7" r="1"/></svg>'
 };
 
 const windowTitles = {
@@ -132,10 +132,7 @@ function setupWindowEvents() {
   });
 
   window.addEventListener('maximize-window', (e) => {
-    const win = document.getElementById(e.detail);
-    if (win) {
-      win.hasAttribute('maximized') ? win.removeAttribute('maximized') : win.setAttribute('maximized', '');
-    }
+    // maximized is handled in the component itself
   });
 
   window.addEventListener('window-drag-start', (e) => {
