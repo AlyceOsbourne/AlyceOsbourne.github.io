@@ -15,7 +15,8 @@ const iconSvgs = {
   'skills': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>',
   'contact': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
   'music': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/></svg>',
-  'rustyboi': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><rect x="5" y="4" width="14" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="12" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/><circle cx="12" cy="7" r="1"/></svg>'
+  'rustyboi': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><rect x="5" y="4" width="14" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="12" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/><circle cx="12" cy="7" r="1"/></svg>',
+  'blog': '<svg class="icon-img-small" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>'
 };
 
 const windowTitles = {
@@ -23,7 +24,8 @@ const windowTitles = {
   'skills': 'My Skills',
   'contact': 'Contact',
   'music': 'Music',
-  'rustyboi': 'Rustyboi'
+  'rustyboi': 'Rustyboi',
+  'blog': 'Blog'
 };
 
 function init() {
@@ -32,6 +34,7 @@ function init() {
   setupDesktopIcons();
   setupWindowEvents();
   setupGlobalInputHandlers();
+  loadBlogList();
 }
 
 function setupDesktopIcons() {
@@ -244,6 +247,96 @@ function shutdown() {
       <div>It's now safe to turn off your computer.</div>
     </div>
   `;
+}
+
+let blogPosts = [];
+
+async function loadBlogList() {
+  try {
+    const response = await fetch('blog/');
+    const text = await response.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(text, 'text/html');
+    const links = doc.querySelectorAll('a[href$=".md"]');
+    const posts = [];
+    for (const link of links) {
+      const filename = link.getAttribute('href').split('/').pop();
+      const title = filename.replace('.md', '').replace(/-/g, ' ');
+      posts.push({ filename, title });
+    }
+    blogPosts = posts;
+    renderBlogList();
+  } catch (e) {
+    console.error('Failed to load blog posts:', e);
+  }
+}
+
+function renderBlogList() {
+  const container = document.getElementById('blog-list');
+  if (!container) return;
+  container.innerHTML = blogPosts.map(post => `
+    <div class="blog-item" onclick="loadBlogPost('${post.filename}')">${post.title}</div>
+  `).join('');
+}
+
+async function loadBlogPost(filename) {
+  try {
+    const response = await fetch('blog/' + filename);
+    const text = await response.text();
+    const { title, date, content } = parseMarkdown(text);
+    const postContainer = document.getElementById('blog-post');
+    const listContainer = document.getElementById('blog-list');
+    listContainer.style.display = 'none';
+    postContainer.style.display = 'block';
+    document.getElementById('post-content').innerHTML = `
+      <h1>${title}</h1>
+      <div class="date">${date || ''}</div>
+      ${content}
+    `;
+  } catch (e) {
+    console.error('Failed to load blog post:', e);
+  }
+}
+
+function parseMarkdown(text) {
+  let title = 'Untitled';
+  let date = '';
+  let content = text;
+  
+  const frontmatterMatch = text.match(/^---\n([\s\S]*?)\n---/);
+  if (frontmatterMatch) {
+    const frontmatter = frontmatterMatch[1];
+    content = text.slice(frontmatterMatch[0].length);
+    
+    const titleMatch = frontmatter.match(/title:\s*(.+)/);
+    if (titleMatch) title = titleMatch[1].trim();
+    
+    const dateMatch = frontmatter.match(/date:\s*(.+)/);
+    if (dateMatch) date = dateMatch[1].trim();
+  }
+  
+  content = content.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  content = content.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  content = content.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  content = content.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  content = content.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  content = content.replace(/`([^`]+)`/g, '<code>$1</code>');
+  content = content.replace(/^- (.+)$/gm, '<li>$1</li>');
+  content = content.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
+  content = content.replace(/\n\n/g, '</p><p>');
+  content = '<p>' + content + '</p>';
+  content = content.replace(/<p><\/p>/g, '');
+  content = content.replace(/<p>(<h[123]>)/g, '$1');
+  content = content.replace(/(<\/h[123]>)<\/p>/g, '$1');
+  content = content.replace(/<p>(<ul>)/g, '$1');
+  content = content.replace(/(<\/ul>)<\/p>/g, '$1');
+  
+  return { title, date, content };
+}
+
+function showBlogList() {
+  document.getElementById('blog-list').style.display = 'block';
+  document.getElementById('blog-post').style.display = 'none';
 }
 
 document.addEventListener('DOMContentLoaded', init);

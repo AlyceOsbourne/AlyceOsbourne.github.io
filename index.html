@@ -60,6 +60,80 @@
       height: 100%;
       border: none;
     }
+    .blog-container {
+      display: flex;
+      height: 100%;
+      font-family: Tahoma, sans-serif;
+      font-size: 12px;
+    }
+    .blog-list {
+      width: 150px;
+      border-right: 1px solid #808080;
+      overflow-y: auto;
+      background: #c0c0c0;
+    }
+    .blog-item {
+      padding: 8px;
+      cursor: pointer;
+      border-bottom: 1px solid #808080;
+    }
+    .blog-item:hover {
+      background: #fff;
+    }
+    .blog-post {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .blog-post h1 {
+      font-size: 18px;
+      color: #000080;
+      margin-bottom: 4px;
+    }
+    .blog-post .date {
+      color: #808080;
+      font-size: 10px;
+      margin-bottom: 12px;
+    }
+    .blog-post h2 {
+      font-size: 14px;
+      color: #000080;
+      margin-top: 16px;
+    }
+    .blog-post p {
+      line-height: 1.5;
+      margin: 8px 0;
+    }
+    .blog-post ul, .blog-post ol {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    .blog-post li {
+      margin: 4px 0;
+    }
+    .blog-post code {
+      background: #e0e0e0;
+      padding: 1px 4px;
+      font-family: monospace;
+    }
+    .blog-post pre {
+      background: #e0e0e0;
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .back-btn {
+      background: #c0c0c0;
+      border: 2px solid;
+      border-color: #fff #808080 #808080 #fff;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+    .back-btn:active {
+      border-color: #808080 #fff #fff #808080;
+    }
   </style>
 </head>
 <body>
@@ -69,6 +143,7 @@
     <desktop-icon label="Contact" window="contact" icon="mail"></desktop-icon>
     <desktop-icon label="Music" window="music" icon="music"></desktop-icon>
     <desktop-icon label="Rustyboi" window="rustyboi" icon="gameboy"></desktop-icon>
+    <desktop-icon label="Blog" window="blog" icon="doc"></desktop-icon>
   </div>
 
   <os-window id="about" title="About Me" window-id="about" icon="user" style="top: 50px; left: 150px; width: 400px; height: 300px; display: none;" scrollable>
@@ -106,10 +181,8 @@
   <os-window id="contact" title="Contact" window-id="contact" icon="mail" style="top: 120px; left: 300px; width: 350px; height: 250px; display: none;" scrollable>
     <div class="contact-content">
       <h2>Get In Touch</h2>
-      <a href="mailto:email@example.com" class="contact-link">Email Me</a>
-      <a href="https://github.com" target="_blank" class="contact-link">GitHub</a>
-      <a href="https://linkedin.com" target="_blank" class="contact-link">LinkedIn</a>
-      <a href="https://twitter.com" target="_blank" class="contact-link">Twitter</a>
+      <a href="mailto:AlyceOsbourne@outlook.com" class="contact-link">Email Me</a>
+      <a href="https://github.com/AlyceOsbourne" target="_blank" class="contact-link">GitHub</a>
     </div>
   </os-window>
 
@@ -119,6 +192,16 @@
 
   <os-window id="rustyboi" title="Rustyboi" window-id="rustyboi" icon="gameboy" style="top: 160px; left: 400px; width: 600px; height: 450px; display: none;">
     <iframe src="https://alyceosbourne.github.io/rustyboi/" data-src="https://alyceosbourne.github.io/rustyboi/"></iframe>
+  </os-window>
+
+  <os-window id="blog" title="Blog" window-id="blog" icon="doc" style="top: 180px; left: 450px; width: 500px; height: 400px; display: none;" scrollable>
+    <div class="blog-container">
+      <div class="blog-list" id="blog-list"></div>
+      <div class="blog-post" id="blog-post" style="display: none;">
+        <button class="back-btn" onclick="showBlogList()">← Back</button>
+        <div id="post-content"></div>
+      </div>
+    </div>
   </os-window>
 
   <div class="taskbar">
