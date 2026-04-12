@@ -253,17 +253,15 @@ let blogPosts = [];
 
 async function loadBlogList() {
   try {
-    const response = await fetch('blog/');
-    const text = await response.text();
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(text, 'text/html');
-    const links = doc.querySelectorAll('a[href$=".md"]');
-    const posts = [];
-    for (const link of links) {
-      const filename = link.getAttribute('href').split('/').pop();
-      const title = filename.replace('.md', '').replace(/-/g, ' ');
-      posts.push({ filename, title });
-    }
+    const repo = 'AlyceOsbourne/cthulhu_portfolio_page';
+    const response = await fetch(`https://api.github.com/repos/${repo}/contents/blog`);
+    const files = await response.json();
+    const posts = files
+      .filter(f => f.name.endsWith('.md'))
+      .map(f => ({
+        filename: f.name,
+        title: f.name.replace('.md', '').replace(/-/g, ' ')
+      }));
     blogPosts = posts;
     renderBlogList();
   } catch (e) {
@@ -281,7 +279,8 @@ function renderBlogList() {
 
 async function loadBlogPost(filename) {
   try {
-    const response = await fetch('blog/' + filename);
+    const repo = 'AlyceOsbourne/cthulhu_portfolio_page';
+    const response = await fetch(`https://raw.githubusercontent.com/${repo}/main/blog/${filename}`);
     const text = await response.text();
     const { title, date, content } = parseMarkdown(text);
     const postContainer = document.getElementById('blog-post');
