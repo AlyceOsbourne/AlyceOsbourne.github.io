@@ -253,15 +253,36 @@ let blogPosts = [];
 
 async function loadBlogList() {
   try {
-    const repo = 'AlyceOsbourne/cthulhu_portfolio_page';
-    const response = await fetch(`https://api.github.com/repos/${repo}/contents/blog`);
-    const files = await response.json();
+    const possibleRepos = ['AlyceOsbourne/alyceosbourne.github.io', 'AlyceOsbourne/cthulhu_portfolio_page'];
+    let files = null;
+    let repo = null;
+    
+    for (const r of possibleRepos) {
+      const response = await fetch(`https://api.github.com/repos/${r}/contents/blog`);
+      if (response.ok) {
+        files = await response.json();
+        repo = r;
+        break;
+      }
+    }
+    
+    if (!files) {
+      console.log('No blog folder found in repos:', possibleRepos);
+      return;
+    }
+    if (!Array.isArray(files)) {
+      console.log('Unexpected response:', files);
+      return;
+    }
+    
     const posts = files
       .filter(f => f.name.endsWith('.md'))
       .map(f => ({
         filename: f.name,
         title: f.name.replace('.md', '').replace(/-/g, ' ')
       }));
+    window.blogRepo = repo;
+    console.log('Blog posts loaded from', repo, ':', posts);
     blogPosts = posts;
     renderBlogList();
   } catch (e) {
@@ -279,8 +300,9 @@ function renderBlogList() {
 
 async function loadBlogPost(filename) {
   try {
-    const repo = 'AlyceOsbourne/cthulhu_portfolio_page';
+    const repo = window.blogRepo || 'AlyceOsbourne/cthulhu_portfolio_page';
     const response = await fetch(`https://raw.githubusercontent.com/${repo}/main/blog/${filename}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const text = await response.text();
     const { title, date, content } = parseMarkdown(text);
     const postContainer = document.getElementById('blog-post');
