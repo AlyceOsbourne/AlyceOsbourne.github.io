@@ -217,7 +217,8 @@ function loadClock() {
   const updateClock = () => {
     const now = new Date();
     const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-    document.getElementById('clock').textContent = time;
+    const clockEl = document.getElementById('clock');
+    if (clockEl) clockEl.textContent = time;
   };
   updateClock();
   setInterval(updateClock, 1000);
@@ -242,11 +243,50 @@ function createTaskbarItem(windowId, title) {
 }
 
 function shutdown() {
-  document.body.innerHTML = `
-    <div style="background:#000080;height:100vh;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Tahoma;font-size:24px;text-align:center;padding:20px;">
-      <div>It's now safe to turn off your computer.</div>
-    </div>
-  `;
+  // Create a full-screen overlay instead of replacing document.body so existing timers
+  // and other elements (like the clock) remain intact and don't throw errors.
+  const overlay = document.createElement('div');
+  overlay.id = 'shutdown-screen';
+  overlay.style.cssText = 'position:fixed;inset:0;background:#000080;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Tahoma;font-size:24px;text-align:center;padding:20px;z-index:99999;';
+  overlay.innerHTML = `<div id="shutdown-text">It's now safe to turn off your computer.</div>`;
+  document.body.appendChild(overlay);
+
+  // Konami code easter egg: ArrowUp, ArrowUp, ArrowDown, ArrowDown, ArrowLeft, ArrowRight, ArrowLeft, ArrowRight, b, a, Enter
+  const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a','Enter'];
+  let konamiPos = 0;
+
+  function normalizeKey(k) {
+    if (!k) return k;
+    // single characters to lowercase
+    if (k.length === 1) return k.toLowerCase();
+    // normalize old/alternate names
+    if (k === 'Up') return 'ArrowUp';
+    if (k === 'Down') return 'ArrowDown';
+    if (k === 'Left') return 'ArrowLeft';
+    if (k === 'Right') return 'ArrowRight';
+    return k;
+  }
+
+  function onShutdownKey(e) {
+    const key = normalizeKey(e.key);
+    const expected = konami[konamiPos];
+    if (key === expected) {
+      konamiPos += 1;
+      if (konamiPos === konami.length) {
+        const textEl = document.getElementById('shutdown-text');
+        if (textEl) {
+          textEl.textContent = "Konami code activated! You win a virtual cookie. It's now even safer to turn off your computer.";
+        }
+        window.removeEventListener('keydown', onShutdownKey);
+      }
+    } else {
+      // If the key was the first in the sequence, start at 1, otherwise reset
+      konamiPos = (key === konami[0]) ? 1 : 0;
+    }
+  }
+
+  // Attach to window for more reliable key events after replacing document body
+  window.addEventListener('keydown', onShutdownKey);
 }
 
 let blogPosts = [];
